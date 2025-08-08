@@ -1,15 +1,45 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const cartSlice = createSlice({
-  name: "cart",
-  initialState: [],
+const initialState = [
+  {
+    id: 1,
+    name: "Laptop",
+    price: 1000,
+    image: "https://shorturl.at/QvV6E",
+    description: "A high-performance laptop for professionals.",
+  },
+  {
+    id: 2,
+    name: "Phone",
+    price: 500,
+    image: "https://shorturl.at/8pnUQ",
+    description: "A sleek smartphone with a great camera.",
+  },
+  {
+    id: 3,
+    name: "Headphones",
+    price: 200,
+    image: "https://shorturl.at/Y3A3D",
+    description: "High-quality headphones for music lovers.",
+  },
+];
+
+const productsSlice = createSlice({
+  name: "products",
+  initialState,
   reducers: {
-    addToCart: (state, action) => {
-      console.log("Payload:", action.payload);
-      state.push(action.payload);
+    addProduct: (state, action) => {
+      const { name, price, image, description } = action.payload;
+      state.push({
+        id: Date.now(),
+        name,
+        price: Number(price),
+        image,
+        description,
+      });
     },
   },
 });
 
-export const { addToCart } = cartSlice.actions;
-export default cartSlice.reducer;
+export const { addProduct } = productsSlice.actions;
+export default productsSlice.reducer;

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ProductForm from "./ProductForm";
-// FontAwesome CSS should be imported once in your main entry file (e.g., index.js or App.js)
+import "@fortawesome/fontawesome-free/css/all.min.css";
 
 function AddProductsForm() {
   const [showForm, setShowForm] = useState(false);

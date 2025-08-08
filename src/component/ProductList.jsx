@@ -8,7 +8,10 @@ export default function ProductList() {
   return (
     <div className="flex flex-wrap gap-6 justify-center">
       {products.map((product) => (
-        <Cards key={product.id} product={product}></Cards>
+        <Cards
+          key={product.id}
+          product={product}
+        ></Cards>
       ))}
     </div>
   );

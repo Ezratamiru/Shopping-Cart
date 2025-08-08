@@ -1,4 +1,4 @@
-import PageLayout from "./pages/PageLayout";
+import PageLayout from "./Pages/PageLayout";
 function App() {
   return (
     <>
